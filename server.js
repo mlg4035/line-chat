@@ -2,7 +2,7 @@
 //
 // Key fix: LINE requires HTTP 200 within ~1 second. This server returns 200
 // immediately, then handles the AI call and reply asynchronously — eliminating
-// the timeout-induced retries that made the Make.com flow flaky.
+// timeout-induced retries from slow synchronous webhook handlers.
 
 import 'dotenv/config';
 import express from "express";
@@ -28,7 +28,7 @@ const OPENROUTER_HTTP_REFERER = process.env.OPENROUTER_HTTP_REFERER;
 const OPENROUTER_X_TITLE = process.env.OPENROUTER_X_TITLE;
 const LLM_EXTRA_HEADERS_JSON = process.env.LLM_EXTRA_HEADERS_JSON;
 
-// The persona prompt from your original Make.com scenario.
+// Default persona prompt.
 // Override via env var to change the persona without redeploying.
 const PERSONA_PROMPT =
   process.env.PERSONA_PROMPT ||

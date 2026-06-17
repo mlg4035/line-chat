@@ -1,8 +1,7 @@
 # LINE AI Webhook
 
-A minimal Node.js server that connects LINE Messaging API to an OpenAI-compatible LLM API,
-replacing a Make.com automation that was flaky due to LINE's strict 1-second
-response timeout.
+A minimal Node.js server that connects LINE Messaging API to an OpenAI-compatible
+LLM API with fast webhook acknowledgment for reliable delivery.
 
 ## How it works
 

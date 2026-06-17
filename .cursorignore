@@ -1,0 +1,6 @@
+# Ignore sensitive data
+.env
+
+# Ignore build folders
+# node_modules/
+# dist/
